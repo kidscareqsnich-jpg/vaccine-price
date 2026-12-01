@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>แจ้งทะเบียนรถ · Kids Care Premium Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#c9a24b;--gold-soft:#f6ecd2;--ink:#3b3428;--muted:#7a705f;--blue:#dcebf7;--pink:#fbe3ea;--ok:#2f8f5b;--err:#c0392b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Sarabun',sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--blue),#fff 45%,var(--pink));min-height:100vh;font-size:17px}
+  .wrap{max-width:460px;margin:0 auto;padding:22px 16px 40px}
+  .brand{text-align:center;color:var(--gold);font-weight:700;letter-spacing:.5px;font-size:15px}
+  h1{text-align:center;font-size:23px;margin:6px 0 18px}
+  .card{background:#fff;border:1px solid var(--gold-soft);border-radius:18px;padding:18px;box-shadow:0 6px 18px rgba(201,162,75,.12);margin-bottom:14px}
+  .appt .date{font-weight:700;font-size:18px;margin-bottom:6px}
+  .kid{padding:6px 0;border-top:1px dashed #eee}
+  .kid:first-of-type{border-top:0}
+  .kid b{font-weight:600}
+  .muted{color:var(--muted);font-size:15px}
+  label{display:block;font-weight:600;margin:12px 0 6px}
+  input,select{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #e4dccb;border-radius:12px;background:#fffdf8}
+  input:focus,select:focus{outline:none;border-color:var(--gold)}
+  .hint{font-size:14px;color:var(--muted);margin-top:4px}
+  button{width:100%;margin-top:18px;padding:14px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,#d8b65e,var(--gold));border:0;border-radius:14px;cursor:pointer}
+  button:disabled{opacity:.6}
+  .msg{margin-top:14px;padding:12px 14px;border-radius:12px;display:none}
+  .msg.ok{display:block;background:#e9f6ee;color:var(--ok)}
+  .msg.err{display:block;background:#fdecea;color:var(--err)}
+  .current{background:var(--gold-soft);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:15px}
+  .center{text-align:center}
+  .mascot{text-align:center;margin:-4px 0 4px}
+  .mascot img{width:112px;height:112px;object-fit:contain;border-radius:50%;background:#fff;border:3px solid var(--gold-soft);padding:6px}
+  .sec{font-weight:700;color:#1c9a6b;margin-bottom:10px}
+  .cardimg{width:100%;max-width:340px;border-radius:14px;display:block;margin:0 auto}
+  .btn2{display:block;margin-top:12px;padding:13px;border-radius:14px;background:#1c9a6b;color:#fff;font-weight:700;text-decoration:none}
+  .seg{display:flex;gap:8px}
+  .seg button{margin-top:0;flex:1;background:#fff;color:var(--ink);border:1.5px solid #e4dccb;font-weight:600;padding:11px 6px}
+  .seg button.on{background:var(--gold-soft);border-color:var(--gold);color:#633806}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">KIDS CARE PREMIUM CLINIC</div>
+  <h1>🅿️ แจ้งทะเบียนรถ<br>สำหรับบัตรจอดรถ</h1>
+  <div id="app"></div>
+</div>
+
+<script>
+  var API = 'https://script.google.com/macros/s/AKfycbw_KEahcIL6ZCcs_t7_ShhFPWIVV5EQCp52hgjvlc2XwYm6oITKBjUSOMAzGNuNvsHc3Q/exec';
+  var TOKEN = (new URLSearchParams(location.search).get('t') || '').trim();
+  var D = null;
+  var LOGO = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAA9AOQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDjbbawXnBAq2oBy+c1QglUYJAra0D+zJY77VdVzJbaeY4ltkfY1xPIGKqWwcIAjMxHPCqMbtw/N6s/Zx5mffOVkZsqjFUJ4x1Heuhk8QWNxd241Dw5YR6eZFW4Nksq3EUZ4LRlpCGI64YHdjGVzkaN14a8E3OreIo9L8eRvpukJDNZPJaOtxqKv95Yom25ZOQckdjwDkZvFxou1WLXybW6XS+uv67Jkc3c4GWLNU5Ic9RXRi20HVAkeg6jdyTyK7RRXlskX2gL18l45JFY8N8pKk4IAY8VkvHkc16NGrGpt/l+Zk3cy2h56Uw2+QflrRaE+lAtzXZHYyZmrbkHgVZitiSMirsdrk81bitPatEYla1tTxxWxZ2pBGRT7WzKkcVpxQhRwK0SAdbIFB9MVLQBgYFFUAUUhYDrUbyZpAPLgdKiZ89TTGfHeoXmx0o9QJGkA6moHl7V0Gn/AA4+Ims6fDq+leC9UurK5TzIZ44wVkQ9COckVzV9Bd6fcyWd/azW1xE22SKaMo6H0KnkVhTxVGtJwpzTa3SabEI8nvUDy+hqN5M9TUDygdDmtLjSuSNJ6moXl9KjeTnJNS3el6vaaZa6zc6bcRWN8zpbXLpiOUocOFPqCaiU0mk3vsWkluV3k96geUnvUbPnvUTyCncoez+9RNJ6UxmJ5phb0qQHbj60UyigDXhuTkVf0i4ll0zV7Qsv+i3NvdKoPzFHV0dseilYh9ZKwYpMY55qe3v10u9j1KSMyW+xoLtFGWeB8bsDIyykK6jONyLmvKr024XitVr93+a0OnmNNbhpWaOJS7KNzY/hHqfQVXhna2nvFK+cs9tHOxVeViIHQn7vLL2zyOOTVa5s73TL9oJXYAvFdxPtJSaFtrRSgY+aI7QT6h1ODjB0NRv21GYGfy/JicvF5CeVIBgBVd+7IAOcEccYzmueTlWklFXiDkzOvYpbS1OoWRljl2QXURZNjpOrNtYAEgHKZ6+npXReKraO18S6rbQxJHHFezIqJ91QHIwPYVU8PrA89tqd62bSw8u/ugcEHyOIUbOM+a5jzjs7kDg1sXPhDxYIJtWvdHu9oQXMxcZkRH6SOmdyqf7zACtMPUiqnvtLp6v/AIH6+ZnJo54JntUiQ+tSBACfepo4wetezFGMmNjt+OBV63tTgHHFNhjzjitGFBitYozFjiwBxUtFIzhasBaY0mOBU+n6dqet30WmaPp9xe3cxxHBbxl3Y+wFdRqnwT+Luj2D6lqHgDU47aMbnZPLlKj1Koxb9KcYSmrxREqkIuzZxbPUTygd6iabI4NXNN8OeItb0/UdV0jRrq8s9JRZL6aJMrbo2cM3fHynp0xk1Ku9EU2lqyi8uageUDvUbzelQPJ3JqRnu2v2egXPgz4fS638SZ/DWPD0GIYbKaV5VycsGRgFPYZBpt3q3w/8c33jPxxfaDNqtl4d07TktRcSNFJOyt5ZZ9rcbiRnqcD15Hl/jVvHMWleGovFukT2VnBpiRaQ0kQXzbUHIbI6nnvg9OKzvDWt+JFttQ8G+Hbf7S3icwWkkCxhpJSsgZFQ9juxXgLJ6kYJOT5797Wi5qUkrJPVLqSknHmuer6d4T8D2/hHSvE8ug+HHl8Ry3Fw0WratPBHZwLJtWK325LMo6s+TyPXihe+Hfhd4S8P+K/Edto8XiqDTdZtbXT2mu5FRVltw7I5TG8K24diSAc1yx8XfEP4SlfBHiTwvYrLp8xure21jT452t3fBLxsf4SRngkZz3zWdrmqfEm/8EXuvarpRXw74m1c3Ul6IUWOW7QMu1dp+UAbhjAHHtUQyvGe0l7STtfX3nrHmvtbSy03DTTXRnqieE/hdd+PdB+H6+AIoo/E+nx38l4L6Yy2jSQs4WLJxgbR94GsPwr4H8M6rY/C+01OykuYdX1jVba8je4k2yJGMoAobC4PdcZ715ovxY8V23ibSvGC3Fv/AGhololpbOYRtEaRlBle5wTWjr2v/FP4fS+G9I8QabJo8+hSyatpiTQLuPntlnJyQynbjH1FZ/2XjVTtGfSzfNL4uWav97j93kO1nZsl8O+FdC1HwT8QtYutPMk+iyWaWM29h5O+dlYDBwcrjrmvSbrwt8Jm+IWvfD8fDeBLfR9Il1c3aX84md44UkMY+bAQ7sdM15Vrnxs8W61oN94aNno1jpuolXuYbGwSAO6uH3kr1YkDk9hgYrs9G8GftMeJtWv/AIj6V8P7uSbW7CSwklkjihV4HjVG2xyOrZ2qMHHWtZZbjsXKUr23slKWnwW2t/LL7/MU5KPxuxzXjrTfCeq/DbRPH+g+FoNAubvUbmwmtrWeSSF0jAKt+8JIbk9DXmVdR4luvGfh/SYvhr4n0yXTk0y6kvBbXEGyVZJAAST3HHHauXr08LQnhoOnN9XbVvRt2WvZGkNUFFFFdJYyOSrCuGUq3IIxVCNxnNWUcGuaxqdHo+padfadF4V8VXj20NsGTR9XBP8AoQY5a2n28m3LHKtyY2J6qfl1l+Gvj8jy4dBmksZI1IvvMUadJCBuEslwD5bp0YMWI47k4rjYyCMdvetTw5qTWY1DwrPdrb6br6xGMO22JL6JsxFieFDhnTccDcUJIAzXm4jC1KKc6DSTd2mrpa6tarzbWzfa7u+ZbM9O+Fo0G6+KPhTwBaOmq6db3V1rN/cyocanfwWsjRMFbkRRlQEU9fmYj5sDjNH8Q32n/EjQPGDyyzXw1yBrhgfmuI5pQk8beodHdSPeszS9Q17wZ4q07XtJJs9a0W7WSFJozy33WidepV1LKR1wxxg1614Vh+GN/r9pqeu2zeFdYXUk1PSItRlCwC5Viy29wVcssIk2FGaGHKoAWYtmuKtGOAdSTTnGcEtNXf3m212d1tokuiSMpdmcz8QvDtpoPiDxhLp0LPZaDqd3DJBC4LWkKxq8DuOW8uR3aINjAZOSc8Zy6Tax6ksP2t5dPuZY1tr2OP5ZEMVwz/KcYZHtmjZc9c84Azr65penaZqmpXXinWNWXXNRkvvOvV0uORit1GEmVD9qVXiK7tpKYBYkHIGC20/w/GDLpfj3Svs7351QadeWF5GscxheJgGCsBuVxkbyMqpz1ztSxGJVFckm9N+V2fne39LdX1edzKtNNnbXLXw3LFNHqFxAZDH5e7EgtpJ2iGDkspRU6cliRwOZhbXVvHbi9tLi1uJLeOaWCeIo8TMoO0g88Z74+lXY9D1V20/Um1Lw1Pc2Vs1u1w2tW3mXCm3eDc6GbIfY+ScAllBI5bNvwG+g6FpWoaX4ggWeVbOK2s2jkL/LGV6kArkgSD5T1ZDj5Qyd8MXWg1L41omlbfq9OhDZiyEqKgZ6luSASaoSS8kA17TBHv8A8Mb9Pht8BvEPxP0tV/t7VL4aVaXBUE2yDAOP/Hjn1x6V5p4V+M/j7wr4oj8TL4j1C9d5lkvIbi5Z0u0HVXBJzkEgHqK7z4Narovjn4ZeIvglrer2OmXt1Mt9os902xGm4JXJ75X1yQ5x0qLw5+yn4wh1qO5+I95pui+G7ZvNu7wXyfvYxyQh7Zx1OMCutqc1B0tkvuZxqVODmqm7f3o8n8deKLbxb4r1LxJa6Pb6XHqE5mFpb/cjJ6/Uk8k4GSTXrX7Pr7vhL8YGJ/5hMf8A6BNXjvj+LwnZ+L9UtvA89xLocU5Wzed9zMg756kZzjPOMZ5r2T9mCzk17wD8UfDVjcWyX+qWNvb2yTzLGpZllUEk9h3rOhd1WuuppXsqSfTQ+eXlx71BLKSp5r13V/2W/ijpGl3erXVz4baGzheeQR6shYqoJOMgDOB6ivF5ZMg81zzhKn8asdNOcKi913Po79qhyvgv4Xe+jN/KOvJvgnIT8X/B49dXt/8A0KvTP2pNSsbzwZ8LltLyGUjRC5CODhSEwePXBryr4Jzxx/GDwe8jhEGr2+WJwB81b1H/ALSvVfoc9Jf7M/Rn0h+0LpunfGqTxXZaTZxx+M/h5Of3Ua/Nf6YyhuO7MpLHHsePnFee+JCf+GLvCv8A2MFx/wCjJqyvib8Q9R+HP7Umu+M9DlEptdR2zRK2VuICiiSM89x+oHpXpn7Sz+CV/Z18P3HgaaFNM1fWf7Tt4FYZj85ZJHUL1ADMeO3StpSjNVJdUmvx0ZhFOHs49G01+p8eTn90/wDumvo39t3/AJH3wz/2LVv/AOjJK+cJv9S/+6a+if21bu1u/Hnhs2tzFME8OWwby3DbTvkODjpwQfxrkh/An6o66n8eHozmP2UfB2leNPjRplprMCz2um28uqGJhlXaIqFBHcBnB/CqPxY+OHxA8Y+O73VE8TalY21jeSLp1ta3LxJaorYXYFIw2AMt1Jqr+z58RLT4YfFXSfEupHbp777K+fBOyCTGXwOTghTj0Br0jxp+yV4y8R+Kb3X/AIX32ia14a1S5e5tbmLUFxBG53bX6/dzjIzwK0hGVSio0976/oZzcYV3KptbQ84+Jvxr1X4qeGPDmleJNKt31fQ0kjm1fP768U42h+OMADPXJyeM4rzevXvjn8N/hx8MNM0Dw7oHiP8AtfxWiO2uSQz+ZApOCqgDhSDkADnA55ryGuespKdpu7Oii4uF4KyCiiiszUzo3qxp/n6jqDaZZxs8ywNcY7FVZQfy3Z+gNUUYil8nE/2uGWSKUps3I2CBuVhg9iGVSCOcisKkZuLUHqVexsackl8Yng2mCVZmE5YKhKCQgDOCS3kvgYzwcgAGrKxRCK9fU2W3gsbiK1uGdS2x5Ax5A5wApJ79MA9s1Lm9kBV7xyr7iy7VCksXJOMYz+9l56/Ow71dt2l/fYmcC4WNZVB4byxtjOOgKgkAjkAnGKxjTxN3dq3/AAf8vILnU2F342tLW3s7HWtSitxHsghj1IiNYwingB8Km105+78wHU4qnp8EF/osOqw3kAklUyC0kkVZmUSyxlkXOXAaLBxzmSMDJJxWjvtQ8xZvt8+9PMIbdz84w/54GfcA9QKijtIUjjhUHZFG0KDP3UZ97KPQFvm+tKFDER1jyp36LffchtGzb2Uxliij+zuXmhiYRXULspkbaOA/XIbg4+6c4wTWlYaNqGoBDBFF+8SGSPdcRqXErFY8AtkkkEYrFjed7hrtrqYzO6ytJvO5nBYhieuQWbH1NaFvqOpxGHy9UvV8hI44gLlwEWP7gAzwF7elW44zo4/czO5Jpc9rcyaVBMZo5tY3PbqqKymMO6csWGGyh4OByMkc427HTru5jklVE2R2cF/uDqQIJdwUtzkMWUALz97nFYVoGt/LFvLLEIpGljEcjKEdvvEYPBPfFXBd3Ua8XUxwmwZkY/LgjHXpgkY9zWnJiVK6kren9dBWGXk3UA1nSSgE4p1xK2TzVNmPJrsGPaVgdwYg+tLPql7NGIZb2eRB0VpCVH4VUdyagdiOam5Sj1Y95O5NR/apI8+XIy564OKhdzUTE9KTdiyZ7y4YENcSEHqCxqs0gFMdz0qMnvUgSSTSSAB3YhRgZPQVGHZWDIxUg5BHUU0nNFFwFd3kYvIxZmOSSck05pZWjWJpGKL91SeB9BTKKACnPI8h3SOzHGMk54ptFABU8F/fWylLe8niU9QkhAP5VBRQG4rMWJZiST1JpKKKACiiigD/2Q==';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  var app = document.getElementById('app');
+  var mode = null; // 'car' | 'nocar'
+  app.innerHTML = '<div class="card center"><p class="muted" style="margin:0">กำลังโหลดข้อมูลนัด...</p></div>';
+  load();
+
+  function load(){
+    if (!/^[A-Za-z0-9_-]{8,64}$/.test(TOKEN)) { D = { ok:false, reason:'invalid' }; render(); return; }
+    fetch(API + '?api=load&t=' + encodeURIComponent(TOKEN))
+      .then(function(r){ return r.json(); })
+      .then(function(d){ D = d; render(); })
+      .catch(function(){
+        app.innerHTML = '<div class="card center"><p><b>โหลดข้อมูลไม่สำเร็จ</b></p><p class="muted">กรุณาลองเปิดลิงก์ใหม่อีกครั้ง หรือทัก LINE คลินิกค่ะ</p><button id="retry">ลองใหม่</button></div>';
+        document.getElementById('retry').onclick = function(){ location.reload(); };
+      });
+  }
+
+  function render(flash){
+    if (!D.ok) {
+      var why = {
+        invalid: 'ลิงก์ไม่ถูกต้อง หรือหมดอายุแล้ว',
+        cancelled: 'นัดนี้ถูกเลื่อนหรือยกเลิกแล้ว',
+        expired: 'ลิงก์นี้หมดอายุแล้ว (เลยวันนัด)'
+      }[D.reason] || 'ไม่พบข้อมูลนัด';
+      app.innerHTML = '<div class="card center"><p><b>'+why+'</b></p><p class="muted">กรุณาทัก LINE คลินิกค่ะ 🙏</p></div>';
+      return;
+    }
+    if (mode === null) mode = D.noCar ? 'nocar' : 'car';
+
+    var kids = D.kids.map(function(k){
+      return '<div class="kid"><b>'+esc(k.nick)+'</b><br><span class="muted">'+esc(k.time)+' น. · '+esc(k.clinic)+'</span></div>';
+    }).join('');
+    var curText = D.noCar ? 'ไม่ได้ขับรถมา' : (D.currentPlate || 'ยังไม่มีทะเบียนรถในระบบ');
+    var html = '<div class="card appt"><div class="date">📅 '+esc(D.dateText)+'</div>'+kids+
+      '<div class="current">🚗 '+(D.currentPlate && !D.noCar ? 'ทะเบียนที่ลงไว้: ' : '')+'<b>'+esc(curText)+'</b></div></div>';
+
+    // บัตรจอดรถ
+    if (D.card) {
+      html += '<div class="card center"><div class="sec">บัตรจอดรถของคุณ</div>'+
+        '<img id="cardImg" class="cardimg" alt="บัตรจอดรถ">'+
+        '<a id="dl" class="btn2" download="บัตรจอดรถ-'+esc(D.card.date.replace(/\//g,'-'))+'.png">ดาวน์โหลดบัตรจอดรถ</a>'+
+        '<p class="muted" style="margin:10px 0 0">ถ้ากดดาวน์โหลดไม่ได้ ให้กดค้างที่รูปบัตร แล้วเลือกบันทึกรูป</p></div>';
+    } else if (!D.noCar && D.currentPlate) {
+      html += '<div class="card center"><div class="sec">บัตรจอดรถ</div><p class="muted" style="margin:0">บัตรจะขึ้นที่หน้านี้หลังคลินิกยืนยันนัดแล้ว<br>กรุณาตอบ "ยืนยัน" ใน LINE และกลับมาเปิดลิงก์นี้อีกครั้งค่ะ</p></div>';
+    }
+
+    if (!D.open) {
+      html += '<div class="card center"><p><b>ปิดรับการแก้ไขทางลิงก์แล้ว</b></p><p class="muted">ปิดรับ '+esc(D.cutoffText)+'<br>หากต้องการเปลี่ยนทะเบียน กรุณาทัก LINE คลินิกค่ะ</p></div>';
+    } else {
+      var opts = D.provinces.map(function(p){return '<option'+(p==='กรุงเทพมหานคร'?' selected':'')+'>'+esc(p)+'</option>'}).join('');
+      html += '<div class="card">'+
+        '<div class="seg"><button type="button" id="mCar" class="'+(mode==='car'?'on':'')+'">🚗 ขับรถมา</button>'+
+        '<button type="button" id="mNo" class="'+(mode==='nocar'?'on':'')+'">🚶 ไม่ได้ขับรถมา</button></div>'+
+        (mode==='car' ?
+          '<label for="plate">ทะเบียนรถ</label>'+
+          '<input id="plate" autocomplete="off" placeholder="เช่น 7 ขฎ 4875">'+
+          '<div class="hint">ใส่ตัวเลขและตัวอักษรบนป้าย ไม่ต้องใส่จังหวัดในช่องนี้</div>'+
+          '<label for="prov">จังหวัด</label><select id="prov">'+opts+'</select>'+
+          '<button id="btn">บันทึกทะเบียนรถ</button>'
+        :
+          '<p class="muted" style="margin:14px 0 0">กดยืนยันเพื่อแจ้งคลินิกว่าวันนัดนี้ไม่ได้ขับรถมา ไม่ต้องทำบัตรจอดรถ</p>'+
+          '<button id="btn">ยืนยันว่าไม่ได้ขับรถมา</button>'
+        )+
+        '<div id="msg" class="msg"></div>'+
+        '<p class="muted center" style="margin-top:14px">แก้ไขได้ถึง '+esc(D.cutoffText)+'</p>'+
+      '</div>';
+    }
+    app.innerHTML = html;
+
+    if (D.open) {
+      document.getElementById('mCar').onclick = function(){ mode='car'; render(); };
+      document.getElementById('mNo').onclick = function(){ mode='nocar'; render(); };
+      document.getElementById('btn').onclick = submit;
+    }
+    if (flash) show(flash.ok, flash.text);
+    if (D.card) drawCard(D.card);
+  }
+
+  function show(ok, text){
+    var m = document.getElementById('msg'); if (!m) return;
+    m.className = 'msg ' + (ok ? 'ok' : 'err');
+    m.textContent = text;
+  }
+
+  function submit(){
+    var noCar = mode === 'nocar', plate = '', prov = '';
+    if (!noCar) {
+      plate = document.getElementById('plate').value.trim();
+      prov = document.getElementById('prov').value;
+      if (!plate) { show(false, 'กรุณากรอกทะเบียนรถ'); return; }
+    }
+    var btn = document.getElementById('btn'), label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'กำลังบันทึก...';
+    fetch(API, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action:'submit', t: D.token, plate: plate, province: prov, noCar: noCar }) })
+      .then(function(r){ return r.json(); })
+      .then(function(r){
+        if (!r.ok) { btn.disabled = false; btn.textContent = label; show(false, r.msg); return; }
+        D = r.data; mode = null;
+        render({ ok: true, text: '✅ ' + r.msg + ' ไม่ต้องพิมพ์ใน LINE ซ้ำค่ะ' });
+      })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = label;
+        show(false, 'บันทึกไม่สำเร็จ กรุณาลองใหม่ หรือทัก LINE คลินิกค่ะ');
+      });
+  }
+
+  // ===== วาดบัตรจอดรถเป็นรูป (ตามแบบบัตรเดิมของคลินิก) =====
+  function rr(x, y, w, h, r, ctx){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+  function drawCard(c){
+    var S = 3, W = 340, H = c.province ? 430 : 410;
+    var cv = document.createElement('canvas'); cv.width = W*S; cv.height = H*S;
+    var x = cv.getContext('2d'); x.scale(S, S);
+    var img = new Image();
+    var fontsReady = (document.fonts && document.fonts.load) ?
+      Promise.all([document.fonts.load('700 20px Sarabun'), document.fonts.load('400 14px Sarabun')]) : Promise.resolve();
+    img.onload = function(){ fontsReady.then(paint, paint); };
+    img.src = LOGO;
+
+    function paint(){
+      x.fillStyle = '#e6f5ee'; x.fillRect(0, 0, W, H);
+      // ตัวบัตร + แถบเขียวด้านบน
+      x.save(); rr(10, 8, W-20, H-24, 16, x); x.clip();
+      x.fillStyle = '#ffffff'; x.fillRect(10, 8, W-20, H-24);
+      x.fillStyle = '#1c9a6b'; x.fillRect(10, 8, W-20, 6);
+      x.restore();
+      // โลโก้
+      var lw = 228, lh = 61; x.drawImage(img, (W-lw)/2, 30, lw, lh);
+      x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+      x.fillStyle = '#1c9a6b'; x.font = '700 21px Sarabun, sans-serif';
+      x.fillText('บัตรจอดรถ พรีเมี่ยมคลินิก', W/2, 120);
+      x.fillStyle = '#555'; x.font = '400 14px Sarabun, sans-serif';
+      x.fillText('สถาบันสุขภาพเด็กแห่งชาติมหาราชินี', W/2, 142);
+      // กล่องวันที่
+      x.fillStyle = '#e3f6ee'; rr(30, 160, W-60, 76, 12, x); x.fill();
+      x.fillStyle = '#333'; x.font = '400 17px Sarabun, sans-serif'; x.fillText('วันที่', W/2, 188);
+      x.font = '700 18px Sarabun, sans-serif'; x.fillText(c.date, W/2, 220);
+      // กล่องทะเบียน
+      var bh = c.province ? 104 : 84;
+      x.fillStyle = '#e3f6ee'; rr(30, 248, W-60, bh, 12, x); x.fill();
+      x.fillStyle = '#333'; x.font = '400 17px Sarabun, sans-serif'; x.fillText('ทะเบียนรถ', W/2, 276);
+      x.font = '700 30px Sarabun, sans-serif'; x.fillText(c.plate, W/2, 314);
+      if (c.province) { x.font = '400 15px Sarabun, sans-serif'; x.fillStyle = '#555'; x.fillText(c.province, W/2, 338); }
+      // ท้ายบัตร
+      var fy = 248 + bh + 26;
+      x.fillStyle = '#555'; x.font = '400 13px Sarabun, sans-serif';
+      x.fillText('นำบัตรนี้มาแสดงในวันที่มารับบริการ', W/2, fy);
+      x.fillStyle = '#999'; x.font = '400 11px Sarabun, sans-serif';
+      x.fillText('รหัสบัตร ' + c.code, W/2, fy + 18);
+
+      var url = cv.toDataURL('image/png');
+      var im = document.getElementById('cardImg'); if (im) im.src = url;
+      var a = document.getElementById('dl'); if (a) a.href = url;
+    }
+  }
+</script>
+</body>
+</html>

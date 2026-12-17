@@ -25,6 +25,7 @@ h1{font-family:"Prompt",sans-serif;font-size:22px;margin:4px 0 2px;font-weight:6
 .ages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .age{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 4px;text-align:center;cursor:pointer;font-family:"Prompt",sans-serif;font-size:15px;color:var(--ink)}
 .age small{display:block;font-family:"Sarabun",sans-serif;font-size:11px;color:var(--muted);line-height:1.2;margin-top:2px}
+.age.wide{grid-column:1/-1}
 .age.on{border-color:var(--gold);background:var(--goldSoft);box-shadow:0 0 0 2px var(--goldLine) inset}
 .opts{display:grid;gap:10px}
 .opt{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
@@ -120,7 +121,9 @@ const AGES = [
   {id:"m30", mo:30, tab:"2½ ปี", title:"อายุ 2 ปี 6 เดือน",
     main:[{free:true, n:"CD-JE เข็มที่ 2", d:"ไข้สมองอักเสบเจอี ชนิดเชื้อเป็น"}]},
   {id:"y4", mo:48, tab:"4 ปี", title:"อายุ 4 ปี",
-    main:[{v:"Boostrix-Polio", d:"คอตีบ-บาดทะยัก-ไอกรน-โปลิโอ กระตุ้น"}]}
+    main:[{v:"Boostrix-Polio", d:"คอตีบ-บาดทะยัก-ไอกรน-โปลิโอ กระตุ้น"}]},
+  {id:"extra", tab:"รับวัคซีนเสริมอย่างเดียว", title:"รับวัคซีนเสริมอย่างเดียว", extraOnly:true, wide:true,
+    note:"เลือกวัคซีนที่ต้องการ ดูอายุที่ฉีดได้ในรายละเอียดของแต่ละตัว", main:[]}
 ];
 /* วัคซีนเสริม: แสดงทุกช่วงอายุที่อยู่ในช่วง min–max (เดือน) */
 const ADDONS = [
@@ -161,7 +164,14 @@ function render(){
   const a = AGES.find(x=>x.id===S.age);
   if(!a){return;}
   const main = a.main.map(expand).filter(Boolean);
-  const adds = ADDONS.filter(x=>a.mo>=x.min&&a.mo<=x.max)
+  const ageTxt = m => m>=12&&m%12===0?`${m/12} ปี`:m>=12?`${Math.floor(m/12)} ปี ${m%12} เดือน`:`${m} เดือน`;
+  const ageTxt0 = m => m===0?"แรกเกิด":ageTxt(m);
+  const range = x => x.min===x.max?`อายุ ${ageTxt0(x.min)}`:x.max>=999?`ตั้งแต่ ${ageTxt0(x.min||0)}`:`อายุ ${ageTxt0(x.min||0)} ถึง ${ageTxt(x.max)}`;
+  const withAge = (d,x) => /อายุ|ตั้งแต่/.test(d)?d:d+" · "+range(x);
+  const adds = a.extraOnly
+    ? ADDONS.map(x=>({key:a.id+"-"+x.v, grp:x.grp, n:x.v, d:withAge(typeof x.d==="function"?"อีสุกอีใส · ฉีด 2 เข็ม":x.d,x), price:P[x.v]}))
+        .concat(OTHERS.map(o=>({key:a.id+"-"+o.v, n:o.v, d:o.d, price:P[o.v]})))
+    : ADDONS.filter(x=>a.mo>=x.min&&a.mo<=x.max)
     .map(x=>({key:a.id+"-"+x.v, grp:x.grp, n:x.v, d:typeof x.d==="function"?x.d(a.mo):x.d, price:P[x.v]}));
   const chosen = adds.filter(x=>S.add[x.key]);
   const items = main.concat(chosen);
@@ -177,11 +187,11 @@ function render(){
   if(hasRota) opts+=seg("rota","เลือกวัคซีนโรต้า (หยอด)",[["free","ตัวฟรี","3 ครั้ง: 2, 4, 6 ด."],["rotarix","Rotarix 854 บาท","2 ครั้ง: 2, 4 ด."]]);
   let h = `<div class="card"><h2>${a.title}</h2>${a.note?`<div class="note">${a.note}</div>`:""}
     ${opts?`<div class="opts" style="margin:10px 0 4px">${opts}</div>`:""}
-    <div class="grp">วัคซีนตามช่วงอายุ</div>
-    ${main.length?"":'<div class="row"><div class="ds">ไม่มีวัคซีนตามกำหนดในช่วงอายุนี้</div></div>'}
+    ${a.extraOnly?"":`<div class="grp">วัคซีนตามช่วงอายุ</div>
+    ${main.length?"":'<div class="row"><div class="ds">ไม่มีวัคซีนตามกำหนดในช่วงอายุนี้</div></div>'}`}
     ${main.map(x=>`<div class="row"><div><div class="nm">${x.n}</div><div class="ds">${x.d}</div></div><div class="pr">${priceTag(x.price)}</div></div>`).join("")}`;
   if(adds.length){
-    h += `<div class="grp">วัคซีนเสริมที่ฉีดได้ในช่วงอายุนี้ (แตะเพื่อเลือก)</div>` + adds.map(x=>`
+    h += `<div class="grp">${a.extraOnly?"วัคซีนเสริม (แตะเพื่อเลือก ได้หลายตัว)":"วัคซีนเสริมที่ฉีดได้ในช่วงอายุนี้ (แตะเพื่อเลือก)"}</div>` + adds.map(x=>`
       <label class="addon"><input type="checkbox" data-key="${x.key}" data-grp="${x.grp||""}" ${S.add[x.key]?"checked":""}>
       <div class="mid"><div class="nm p">${x.n}</div><div class="ds" style="font-size:13px;color:var(--muted)">${x.d}</div></div>
       <div class="pr p">${baht(x.price)} ฿</div></label>`).join("");
@@ -195,13 +205,14 @@ function render(){
       ${S.right==="gov"?`<div class="reimb">ข้าราชการเบิกคืนได้ ${FEE.govReimburse} ฿ · จ่ายสุทธิ ${baht(total-FEE.govReimburse)} ฿</div>`:""}
     </div></div>`;
   $("result").innerHTML = h;
+  $("othersSec").style.display = (a.extraOnly||!OTHERS.length)?"none":"";
   $("result").querySelectorAll("input[type=checkbox]").forEach(cb=>cb.addEventListener("change",()=>{
     if(cb.checked&&cb.dataset.grp){$("result").querySelectorAll(`input[data-grp="${cb.dataset.grp}"]`).forEach(o=>{S.add[o.dataset.key]=false;});}
     S.add[cb.dataset.key]=cb.checked;render();}));
 }
 
 // สร้างปุ่มอายุ
-$("ages").innerHTML = AGES.map(a=>`<button class="age" data-id="${a.id}">${a.tab}${a.sub?`<small>${a.sub}</small>`:""}</button>`).join("");
+$("ages").innerHTML = AGES.map(a=>`<button class="age${a.wide?" wide":""}" data-id="${a.id}">${a.tab}${a.sub?`<small>${a.sub}</small>`:""}</button>`).join("");
 $("ages").addEventListener("click",e=>{const b=e.target.closest(".age");if(!b)return;S.age=b.dataset.id;
   try{history.replaceState(null,"","#"+S.age);}catch(_){}
   render();$("result").scrollIntoView({behavior:"smooth",block:"start"});});

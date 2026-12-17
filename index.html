@@ -51,6 +51,8 @@ h1{font-family:"Prompt",sans-serif;font-size:22px;margin:4px 0 2px;font-weight:6
 .total{margin-top:14px;background:linear-gradient(135deg,#fbf3df,#fff);border:1px solid var(--goldLine);border-radius:16px;padding:14px 16px}
 .tl{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;color:var(--muted)}
 .tl b{color:var(--ink);font-weight:500;font-family:"Prompt",sans-serif}
+.tsub{margin:0 0 6px 10px;font-size:13px;color:var(--muted)}
+.tsub div{display:flex;justify-content:space-between;gap:10px;padding:1px 0}
 .big{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--goldLine);margin-top:8px;padding-top:10px}
 .big span{font-family:"Prompt",sans-serif;font-weight:600}
 .big b{font-family:"Prompt",sans-serif;font-size:26px;color:var(--gold)}
@@ -199,7 +201,8 @@ function render(){
   h += `<div class="opts" style="margin-top:14px">${seg("right","สิทธิการรักษา",[["general","ทั่วไป / ชำระเอง",""],["gov","ข้าราชการ","เบิกค่าบริการได้ 50 บาท"]])}</div>
     <div class="total">
       <div class="tl">ค่าวัคซีน<b>${baht(vac)} ฿</b></div>
-      <div class="tl">ค่าให้วัคซีน (${doses} × ${FEE.perDose})<b>${baht(admin)} ฿</b></div>
+      ${items.length?`<div class="tsub">${items.map(x=>`<div><span>• ${x.n}</span><span>${x.price===0?"ฟรี":baht(x.price)+" ฿"}</span></div>`).join("")}</div>`:`<div class="tsub"><div><span>ยังไม่ได้เลือกวัคซีน</span></div></div>`}
+      <div class="tl">ค่าให้วัคซีน ${doses} ตัว × ${FEE.perDose} บาท<b>${baht(admin)} ฿</b></div>
       <div class="tl">ค่าบริการ<b>${baht(FEE.service)} ฿</b></div>
       <div class="big"><span>รวมครั้งนี้</span><b>${baht(total)} ฿</b></div>
       ${S.right==="gov"?`<div class="reimb">ข้าราชการเบิกคืนได้ ${FEE.govReimburse} ฿ · จ่ายสุทธิ ${baht(total-FEE.govReimburse)} ฿</div>`:""}
